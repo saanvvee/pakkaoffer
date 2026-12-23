@@ -7,13 +7,17 @@ from functools import wraps
 from urllib.parse import quote
 
 from flask import (Flask, abort, flash, jsonify, redirect, render_template, request,
-                   session, url_for)
+                   send_from_directory, session, url_for)
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 import db as store
 import mcp_server
 
-app = Flask(__name__)
+# works whether the pages sit in templates/ and static/ or next to this file
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGES = os.path.join(HERE, "templates") if os.path.isdir(os.path.join(HERE, "templates")) else HERE
+STYLES = os.path.join(HERE, "static") if os.path.isdir(os.path.join(HERE, "static")) else HERE
+app = Flask(__name__, template_folder=PAGES, static_folder=None)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.config.update(SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
                   MAX_CONTENT_LENGTH=200_000, SESSION_COOKIE_SAMESITE="Lax",
@@ -48,6 +52,11 @@ def officer_only(view):
             return redirect(url_for("login", next=request.path))
         return view(*args, **kwargs)
     return inner
+
+
+@app.get("/static/style.css")
+def styles():
+    return send_from_directory(STYLES, "style.css")
 
 
 @app.get("/health")
