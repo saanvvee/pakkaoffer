@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}PakkaOffer{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div class="wrap bar"><a class="logo" href="/">Pakka<b>Offer</b></a><nav><a href="/connect">Use with Claude</a>
+{% if officer %}<a href="/desk">Review desk</a><form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="link">Log out</button></form>
+{% else %}<a href="/login">Officer login</a>{% endif %}</nav></div></header>
+<main class="wrap">{% for m in get_flashed_messages() %}<p class="flash" role="status">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<footer><div class="wrap">Reports come from students and are not proof. Lost money? Call the cybercrime helpline <b>1930</b> or use <a href="https://cybercrime.gov.in">cybercrime.gov.in</a>.</div></footer>
+</body></html>

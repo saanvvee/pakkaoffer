@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Review desk | PakkaOffer{% endblock %}{% block body %}<h1>Review desk</h1><p>Reports sent from Claude land here. Nothing is public until you publish it.</p>
+{% for name, cases in groups %}<section><h2>{{name}} ({{cases|length}})</h2>{% for c in cases %}{% with href='/desk/case/'~c.id %}{% include "_card.html" %}{% endwith %}{% else %}<p>Nothing here.</p>{% endfor %}</section>{% endfor %}{% endblock %}

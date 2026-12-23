@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Use with Claude | PakkaOffer{% endblock %}{% block body %}<div class="notice"><h1>Use PakkaOffer with Claude</h1>
+<ol><li>In Claude, open <b>Customize</b>, then <b>Connectors</b>.</li><li>Choose <b>Add</b>, then <b>Add custom connector</b>.</li>
+<li>Name it <b>PakkaOffer</b> and paste this link:<br><code>{{base}}/mcp</code></li><li>Add it. No login is needed. Then start a new chat with PakkaOffer turned on.</li></ol>
+<h2>Try this message</h2><blockquote>Check this with PakkaOffer, then report it. I study at Demo College.<br><br>“Congratulations! You are selected as Graduate Trainee, no interview needed. Pay a refundable laptop deposit of ₹2,500 to joiningdesk@samplebank within 2 hours to confirm. HR desk, +91 00000 00101”</blockquote>
+<p>Claude reads the message. PakkaOffer matches it with earlier reports and saves it for review.</p></div>{% endblock %}

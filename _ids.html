@@ -1,0 +1,1 @@
+<table>{% for i in c.identifiers %}<tr><td>{{ {'phone':'Phone','email':'Email','upi':'UPI ID','domain':'Website','link':'Link'}[i.kind] }}</td><td class="id">{{i.value}}</td><td>in {{i.seen}} report{{'' if i.seen==1 else 's'}}</td></tr>{% endfor %}</table>

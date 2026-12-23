@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Got an offer that feels off? Check it before you pay.</h1>
+<p>Search a phone number, email, UPI ID or link to see if other students have reported it.</p>
+<form class="search" action="/"><label class="sr" for="q">Phone, email, UPI ID or link</label>
+<input id="q" name="q" value="{{q}}" placeholder="hr@campus-hiring-desk.example" required><button>Check</button></form></section>
+{% if q %}<section><h2>Results for “{{q}}”</h2>
+{% if not usable %}<p>That doesn't look like a full phone number, email, UPI ID or link. Copy it exactly from the message. For Gmail and other shared sites, use the full address.</p>
+{% elif not results %}<p><b>No reports yet.</b> That doesn't mean it's safe. Check the role on the company's own site before you pay or share documents.</p>{% endif %}
+{% for c in results %}{% with href='/alert/'~c.id %}{% include "_card.html" %}{% endwith %}{% endfor %}</section>{% endif %}
+<section><h2>Published alerts</h2>{% for c in alerts %}{% with href='/alert/'~c.id %}{% include "_card.html" %}{% endwith %}{% else %}<p>No alerts are published right now.</p>{% endfor %}</section>
+{% endblock %}

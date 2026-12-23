@@ -1,0 +1,3 @@
+<a class="card" href="{{ href }}"><div class="count"><b>{{c.count}}</b>report{{'' if c.count==1 else 's'}}</div><div>
+<h3>{{c.title if c.status=='published' or officer else 'Reported, waiting for review'}}</h3>
+<p>{% if c.status=='published' or officer %}Claims to be from: {{c.claims_to_be}}. {% endif %}{{c.colleges}} college{{'' if c.colleges==1 else 's'}}{% if c.is_sample %} <span class="tag">Sample data</span>{% endif %}</p></div></a>

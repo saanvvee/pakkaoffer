@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Edit case | PakkaOffer{% endblock %}{% block body %}
+<p><a href="/desk">Back to review desk</a></p><div class="split"><div>
+<span class="stamp {{'' if c.status=='published' else 'wait'}}">{{ {'draft':'Waiting for review','published':'Published','closed':'Closed'}[c.status] }}</span>{% if c.is_sample %} <span class="tag">Sample data</span>{% endif %}
+<h1>Edit case</h1><form method="post"><input type="hidden" name="csrf" value="{{csrf}}">
+<label>Headline<input name="title" value="{{c.title}}" maxlength="140" required></label>
+<label>Claims to be from<input name="claims_to_be" value="{{c.claims_to_be}}" maxlength="120" required></label>
+<label>What the message says<textarea name="summary" rows="5" maxlength="1200" required>{{c.summary}}</textarea></label>
+<label>What students should do<textarea name="advice" rows="3" maxlength="600" required>{{c.advice}}</textarea></label>
+<div class="actions">{% if c.status!='published' %}<button name="action" value="publish">Publish alert</button><button class="quiet" name="action" value="save">Save changes</button>
+{% else %}<button name="action" value="save">Save changes</button><button class="quiet" name="action" value="unpublish">Take down</button>{% endif %}
+{% if c.status!='closed' %}<button class="quiet" name="action" value="close">Close case</button>{% endif %}</div></form>
+{% if c.status=='published' %}<p><a href="/alert/{{c.id}}">See the public alert</a></p>{% endif %}</div>
+<aside><h2>{{c.count}} report{{'' if c.count==1 else 's'}}, {{c.colleges}} college{{'' if c.colleges==1 else 's'}}</h2>{% include "_ids.html" %}
+{% for r in c.reports %}<div class="report"><b>{{r.college}}</b> <span>{{r.created_at[:10]}}</span><p>{{r.summary}}</p>{% if r.money_asked %}<p>Asked for: <b>{{r.money_asked}}</b></p>{% endif %}
+{% if r.red_flags %}<p>Warning signs: {{r.red_flags|join('; ')}}</p>{% endif %}</div>{% endfor %}</aside></div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{c.title if c.status=='published' else 'Case'}} | PakkaOffer{% endblock %}{% block body %}
+<article class="notice">
+{% if c.status=='published' %}<span class="stamp">Reported</span>{% if c.is_sample %} <span class="tag">Sample data</span>{% endif %}
+<h1>{{c.title}}</h1><p class="lead">{{c.count}} report{{'' if c.count==1 else 's'}} from {{c.colleges}} college{{'' if c.colleges==1 else 's'}}</p>
+<p class="pre">{{c.summary}}</p>
+<p><b>Claims to be from:</b> {{c.claims_to_be}}. The real organisation may have nothing to do with this message.</p>
+<h2>What to do</h2><p class="pre">{{c.advice}}</p>
+{% if c.flags %}<h2>Warning signs students noticed</h2><ul>{% for f in c.flags %}<li>{{f}}</li>{% endfor %}</ul>{% endif %}
+<h2>Sender details reported</h2>{% include "_ids.html" %}
+<p><a class="btn" href="https://wa.me/?text={{share}}" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+{% elif c.status=='draft' %}<span class="stamp wait">Waiting for review</span>{% if c.is_sample %} <span class="tag">Sample data</span>{% endif %}
+<h1>{{c.count}} report{{'' if c.count==1 else 's'}} from {{c.colleges}} college{{'' if c.colleges==1 else 's'}}</h1>
+<p>A placement officer hasn't reviewed this yet, so the details are hidden. Until then, don't pay or share documents. Ask your placement cell.</p>
+{% else %}<h1>This case was closed</h1><p>A placement officer reviewed it and did not publish an alert. That is not a guarantee that the sender is safe.</p>{% endif %}
+{% if officer %}<p><a href="/desk/case/{{c.id}}">Edit this case</a></p>{% endif %}</article>{% endblock %}
